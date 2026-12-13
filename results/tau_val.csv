@@ -1,0 +1,29 @@
+model,tau,n_bets,val_pnl
+P3 market stack,0.0,761,-2.4340999999999875
+P3 market stack,0.01,283,-5.343199999999998
+P3 market stack,0.02,123,-2.6001999999999996
+P3 market stack,0.03,50,-3.3264999999999993
+P3 market stack,0.05,13,-2.6717
+P3 market stack,0.08,0,0.0
+P3 market stack,0.1,0,0.0
+P2 truncated,0.0,1373,-45.4404
+P2 truncated,0.01,1181,-45.5332
+P2 truncated,0.02,1056,-44.454100000000004
+P2 truncated,0.03,958,-39.7398
+P2 truncated,0.05,811,-34.3335
+P2 truncated,0.08,653,-31.378699999999995
+P2 truncated,0.1,584,-28.8404
+B2 logistic,0.0,369,-1.5272999999999957
+B2 logistic,0.01,49,-1.3862000000000003
+B2 logistic,0.02,17,-4.0269
+B2 logistic,0.03,8,-2.146
+B2 logistic,0.05,0,0.0
+B2 logistic,0.08,0,0.0
+B2 logistic,0.1,0,0.0
+M market (sanity: should not bet),0.0,78,-6.2433000000000005
+M market (sanity: should not bet),0.01,21,-0.2347000000000004
+M market (sanity: should not bet),0.02,2,-0.06420000000000005
+M market (sanity: should not bet),0.03,0,0.0
+M market (sanity: should not bet),0.05,0,0.0
+M market (sanity: should not bet),0.08,0,0.0
+M market (sanity: should not bet),0.1,0,0.0

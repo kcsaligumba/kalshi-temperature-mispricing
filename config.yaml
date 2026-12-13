@@ -1,0 +1,51 @@
+# Project configuration. Every pipeline step reads this file; nothing else hard-codes cities, dates or URLs.
+
+# --- Cities ---------------------------------------------------------------
+# series:      Kalshi series ticker for the daily high-temperature market
+# station:     ICAO id of the settlement station (verified against the series' settlement source)
+# cli_id:      3-letter id used by the NWS CLI product (the "issuedby=" in the settlement URL) and by IEM ASOS
+# lat / lon:   the station's coordinates (not the city centre), used for forecasts
+# std_tz:      fixed-offset standard-time zone for the CLI day. NOTE the sign is inverted in Etc/ names:
+#              Etc/GMT+6 means UTC-6 (US Central Standard Time), all year, no DST.
+cities:
+  NYC: {series: KXHIGHNY,   station: KNYC, cli_id: NYC, lat: 40.7789, lon: -73.9692,  std_tz: Etc/GMT+5}
+  CHI: {series: KXHIGHCHI,  station: KMDW, cli_id: MDW, lat: 41.7842, lon: -87.7553,  std_tz: Etc/GMT+6}
+  MIA: {series: KXHIGHMIA,  station: KMIA, cli_id: MIA, lat: 25.7906, lon: -80.3164,  std_tz: Etc/GMT+5}
+  AUS: {series: KXHIGHAUS,  station: KAUS, cli_id: AUS, lat: 30.1831, lon: -97.6799,  std_tz: Etc/GMT+6}
+  DEN: {series: KXHIGHDEN,  station: KDEN, cli_id: DEN, lat: 39.8466, lon: -104.6562, std_tz: Etc/GMT+7}
+  PHL: {series: KXHIGHPHIL, station: KPHL, cli_id: PHL, lat: 39.8683, lon: -75.2311,  std_tz: Etc/GMT+5}
+  LAX: {series: KXHIGHLAX,  station: KLAX, cli_id: LAX, lat: 33.9382, lon: -118.3866, std_tz: Etc/GMT+8}
+
+# --- Snapshots (local STANDARD time, hours after the CLI day starts) ------
+snapshots_lst: ["10:00", "13:00"]
+primary_snapshot: "10:00"
+
+# --- Date splits (inclusive). train_start is the earliest date with usable data for every city.
+splits:
+  # latest common start: LAX Kalshi history begins 2025-01-06; NBM previous-runs data found from 2025-01-01
+  train_start: "2025-01-06"
+  train_end: "2026-09-30"
+  val_start: "2026-10-01"
+  val_end: "2026-11-15"
+  test_start: "2026-11-16"
+  test_end: "2026-12-09"
+
+# --- Forecast models (Open-Meteo Previous Runs API) ------------------------
+forecast:
+  models: [ncep_nbm_conus, gfs_seamless, ecmwf_ifs025]
+  variables: [temperature_2m_previous_day1, temperature_2m_previous_day2]
+  temperature_unit: fahrenheit
+
+# --- Endpoints --------------------------------------------------------------
+api:
+  kalshi: https://api.elections.kalshi.com/trade-api/v2
+  open_meteo_previous_runs: https://previous-runs-api.open-meteo.com/v1/forecast
+  iem_cli: https://mesonet.agron.iastate.edu/json/cli.py
+  iem_asos: https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py
+  nws_stations: https://api.weather.gov/stations
+  user_agent: "cs441-course-project"
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  results: results

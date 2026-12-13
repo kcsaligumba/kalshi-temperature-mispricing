@@ -1,0 +1,26 @@
+frozen_at_utc: '2026-12-11T22:01:23+00:00'
+note: Chosen on train/validation only. Do not change after the test set is scored.
+chosen_variant: P3
+lightgbm_params:
+  num_leaves: 15
+  learning_rate: 0.03
+  min_child_samples: 20
+k_folds: 5
+min_sigma: 0.75
+distribution:
+  dist: t
+  df: 6.0
+floor_margin: 0.0
+use_obs: true
+use_market_features: false
+stacker:
+  intercept: 0.20651973160195727
+  w_market: 1.125807448816407
+  w_model: 0.11995279925651695
+val_brier_10:
+  P1: 0.10439
+  P2: 0.10421
+  P2_mkt: 0.0791
+  P2_fconly: 0.11454
+  P3: 0.07656
+val_brier_10_market: 0.07672
